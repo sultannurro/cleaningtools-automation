@@ -1,0 +1,177 @@
+{
+  "grammage_normalization": {
+    "pattern": "(\\d+)\\s*(?:gr(?:am)?|g(?:r)?)\\b",
+    "replacement": "\\1g"
+  },
+  "sap_code_extraction": {
+    "pattern": "\\b(\\d{8})\\b"
+  },
+  "strip_rules": [
+    {
+      "pattern": "^\\d+\\s+",
+      "replacement": ""
+    },
+    {
+      "pattern": "\\bDS\\b",
+      "replacement": "",
+      "flags": "IGNORECASE"
+    },
+    {
+      "pattern": "\\bHCO\\b",
+      "replacement": "",
+      "flags": "IGNORECASE"
+    }
+  ],
+  "pack_removal_rules": [
+    {
+      "pattern": "\\d+\\s*[xX]\\s*",
+      "replacement": ""
+    },
+    {
+      "pattern": "/\\s*\\d+\\s*(pack|pcs|pc)?\\s*",
+      "replacement": "",
+      "flags": "IGNORECASE"
+    }
+  ],
+  "kg_normalization": {
+    "pattern": "(\\d+)\\s*(kg|k)\\b",
+    "replacement": "\\1kg",
+    "flags": "IGNORECASE"
+  },
+  "trailing_removal": [
+    {
+      "pattern": "\\s+(fr|new)$",
+      "replacement": ""
+    }
+  ],
+  "brand_expansions": [
+    {
+      "pattern": "^fs\\b",
+      "replacement": "fiesta"
+    },
+    {
+      "pattern": "^gf\\.?\\b",
+      "replacement": "golden fiesta"
+    },
+    {
+      "pattern": "^gold f\\b",
+      "replacement": "golden fiesta"
+    },
+    {
+      "pattern": "^f\\.\\s*",
+      "replacement": "fiesta "
+    },
+    {
+      "pattern": "^f\\s+",
+      "replacement": "fiesta "
+    },
+    {
+      "pattern": "^c\\.\\s*",
+      "replacement": "champ "
+    },
+    {
+      "pattern": "^c\\s+",
+      "replacement": "champ "
+    }
+  ],
+  "abbreviation_expansions": [
+    {
+      "pattern": "\\bff\\b",
+      "replacement": "french f"
+    },
+    {
+      "pattern": "\\bchic\\b",
+      "replacement": "chicken"
+    },
+    {
+      "pattern": "\\bchk\\b",
+      "replacement": "chicken"
+    },
+    {
+      "pattern": "\\bch\\b",
+      "replacement": "chicken"
+    },
+    {
+      "pattern": "\\bssage\\b",
+      "replacement": "sausage"
+    },
+    {
+      "pattern": "\\bnuget\\b",
+      "replacement": "nugget"
+    },
+    {
+      "pattern": "\\bnungget\\b",
+      "replacement": "nugget"
+    },
+    {
+      "pattern": "\\bnaget\\b",
+      "replacement": "nugget"
+    },
+    {
+      "pattern": "\\bkatzu\\b",
+      "replacement": "katsu"
+    },
+    {
+      "pattern": "\\bbuble\\b",
+      "replacement": "bubble"
+    },
+    {
+      "pattern": "\\bcris\\b",
+      "replacement": "crispy"
+    },
+    {
+      "pattern": "\\bw/\\s*",
+      "replacement": "w "
+    },
+    {
+      "pattern": "\\br\\.?\\s*b\\.?(?=\\s|$)",
+      "replacement": "rice bites"
+    },
+    {
+      "pattern": "\\bn\\b",
+      "replacement": "&"
+    },
+    {
+      "pattern": "\\brtg\\b",
+      "replacement": "ready to go"
+    },
+    {
+      "pattern": "\\bscb\\b",
+      "replacement": "smoked chicken breast"
+    }
+  ],
+  "piece_removal": {
+    "pattern": "\\d+\\s*pc[sk]?\\b",
+    "replacement": ""
+  },
+  "grammage_extraction": {
+    "pack_pattern": "\\d+\\s*[xX]\\s*(\\d+(?:[.,]\\d+)?)\\s*(kg|k|gram|gr|g)\\b",
+    "simple_pattern": "(\\d+(?:[.,]\\d+)?)\\s*(kg|k|gram|gr|g)\\b",
+    "kg_units": [
+      "kg",
+      "k"
+    ]
+  },
+  "pieces_extraction": {
+    "pattern": "\\b(\\d+)\\s*(?:pc[sk]?|pack|pck|bks|sachet)\\b"
+  },
+  "fuzzy_key_noise_tokens": [
+    "mt",
+    "gt",
+    "ctn",
+    "ctns",
+    "ds",
+    "hco",
+    "pcs",
+    "pc",
+    "pck",
+    "box",
+    "dus",
+    "pack",
+    "sc"
+  ],
+  "account_fuzzy_key": {
+    "strip_address": "\\b(jl\\.?|jalan|jln\\.?|cab\\.?|cabang)\\s+.*$",
+    "strip_legal": "\\b(pt|cv|ud|tbk|pd)\\b\\.?"
+  }
+}

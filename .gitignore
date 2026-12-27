@@ -1,0 +1,20 @@
+# Secrets (NEVER commit to git!)
+.streamlit/secrets.toml
+
+# Local database (data lives in Turso cloud)
+master_data.db
+master_data.db-wal
+master_data.db-shm
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,220 @@
+================================================================================
+FULL AUDIT REPORT - DATA MAPPING SYSTEM
+Tanggal: 13 Agustus 2026
+================================================================================
+
+================================================================================
+PART A: PRODUCT MAPPING AUDIT
+================================================================================
+
+1. ORPHAN ALIAS CHECK (alias -> non-existent master)
+   [OK] Semua alias mengarah ke master product yang valid
+
+2. DUPLICATE ALIAS CHECK (1 raw string -> multiple SAP codes)
+   [OK] Tidak ada duplikat alias
+
+3. CROSS-MAPPING CHECK (hanya masalah sebenarnya):
+   [MASALAH] 2 cross-mapping issues ditemukan:
+   SAP 12032503 (Akumo Chicken Stick 1000 GR) [tipe: stick]
+     Alias: 'akumo stick nugget ayam 1k' [tipe: nugget] (source: user)
+   SAP 12032502 (Akumo Chicken Stick 500 GR) [tipe: stick]
+     Alias: 'akumo stick nugget ayam 500g' [tipe: nugget] (source: user)
+
+4. RTG BEEF BALL vs RTG SAUSAGE CHECK:
+   RTG Beef Ball products: 2
+   SAP 18050104: Fiesta RTG Beef Ball with Mentai Lava55G (9 aliases)
+   SAP 18050105: Fiesta RTG Beef Ball with CheeseLava 55G (10 aliases)
+
+   RTG Sausage products: 5
+   SAP 13010118: Fiesta RTG Sausage 65G (17 aliases)
+   SAP 13010122: Fiesta RTG Sausage With Hot Lava 60G (16 aliases)
+   SAP 13010123: Fiesta RTG Sausage With Cheese Lava 60G (16 aliases)
+   SAP 13010124: Fiesta RTG Sausage With Hickory Lava 60g (11 aliases)
+   SAP 13010125: Fiesta RTG Sausage With Mentai Lava 60G (6 aliases)
+   [OK] RTG Beef Ball dan RTG Sausage sudah benar
+
+5. AKUMO NUGGET vs STICK CHECK:
+   SAP 12012501: Akumo Chicken Naget 250 Gr (6 aliases)
+     - 'AKUMO NUGET 250' (user)
+     - '15 akumo chiken nuget 20x250g' (user)
+     - 'z012 - (zak ng250) akumo chicken nugget 250' (user)
+     - 'z012 - (zhak ng250) akumo chicken nugget 250g' (user)
+     - 'akumo chickn ngt 250g dm(600)' (user)
+     - 'Akumo Chicken Nugget 20x250 Gr' (seed)
+   SAP 12012502: Akumo Chicken Naget 500 Gr (12 aliases)
+     - 'AKUMO NUGET 500' (user)
+     - 'akumo chickn ngt 500g dm(601)' (user)
+     - 'AKUMO CHICKEN NUGGET 1-10-500GR' (user)
+     - '601 akumo chicken nugget 500g (10 pcs)' (user)
+     - 'NUGGET AKUMO 500 GR' (user)
+     - '15 akumo chiken nuget 10x500g' (user)
+     - 'Akumo MT Chicken Nugget 500 gr' (user)
+     - 'z012 - (zak ng500) akumo chicken nugget 500' (user)
+     - 'z012 - (zhak ng500) akumo chicken nugget 500g' (user)
+     - '601 AKUMO CHIC NUGGET 500 GR' (seed)
+     - 'AKUMO NUGGET 500 GR' (seed)
+     - 'Akumo Chicken Nugget 10x500 Gr' (seed)
+   SAP 12012503: Akumo Chicken Naget 1 Kg (3 aliases)
+     - 'AKUMO NUGET 1 KG' (user)
+     - 'Akumo Nugget 1000 gr' (user)
+     - 'Akumo Chicken Nugget 5x1000 Gr' (seed)
+   SAP 12032501: Akumo Chicken Stick 250 GR (3 aliases)
+     - 'AKUMO STICK 250' (user)
+     - 'akumo ds chicken stik 250g' (user)
+     - 'Akumo Chicken Stick 250 gr' (seed)
+   SAP 12032502: Akumo Chicken Stick 500 GR (5 aliases)
+     - 'AKUMO STICK 500' (user)
+     - 'akumo chicken stik 500g' (user)
+     - 'AKUMO CHICKEN STICK 1-10-500GR' (user)
+     - 'akumo stick nugget ayam 500g' (user)
+     - 'Akumo Chicken Stick 10x500 Gr' (seed)
+   SAP 12032503: Akumo Chicken Stick 1000 GR (7 aliases)
+     - 'AKUMO STICK 1 KG' (user)
+     - 'AKUMO CHICKEN STICK 1-5-1000GR' (user)
+     - 'akumo stick nugget ayam 1k' (user)
+     - 'akumo ds chicken stik 1000g' (user)
+     - 'akumo chicken stick 1 kg 5pcs' (user)
+     - 'Akumo Chicken Stick 1000gr (5)' (user)
+     - 'Akumo Chicken Stick 5x1000 Gr' (seed)
+   SAP 12012504: AKUMO KOIN KOMBINASI 200 GR (2 aliases)
+     - 'akumo koin 200' (user)
+     - 'akumo koin kmbnsi 200g (718)' (user)
+   SAP 12012505: AKUMO KOIN KOMBINASI 400 GR (1 aliases)
+     - 'akumo koin kmbnsi 400g (719)' (user)
+
+6. MASTER PRODUCTS TANPA ALIAS: 25/196
+   [AMOGI]
+     SAP 12012701: Amogi Naget Kombinasi 450 GR (FURTHER)
+     SAP 12012702: Amogi Naget Kombinasi 1000 GR (FURTHER)
+     SAP 12012703: Amogi Naget Kombinasi 250 GR (FURTHER)
+   [ASIMO]
+     SAP 12012206: Asimo Naget Kombinasi 1000 G Bentuk S (FURTHER)
+     SAP 13012207: Asimo Sosis Ayam Kombinasi 750 Gr (SAUSAGES)
+     SAP 13012209: Asimo Sosis Ayam Kombinasi 500G Extra 1 (SAUSAGES)
+     SAP 13012210: Asimo Sosis Ayam Kombinasi 1000G Extra 2 (SAUSAGES)
+   [CHAMP]
+     SAP 16060502: Champ Chicken & Fish Siomay 900 G (DIMSUM)
+   [FIESTA]
+     SAP 12010126: FIESTA HONEY MUSTARD 400 G (FURTHER)
+     SAP 13010102: Fiesta Chicken Sausages 500 GR Fr (SAUSAGES)
+     SAP 13010113: Fiesta Sosis Currywurst  300 Gr (SAUSAGES)
+     SAP 13010117: Fiesta Frankfurter Sausage 300 GR (SAUSAGES)
+     SAP 13030102: Fiesta Chicken Ball 500 GR Fr (SAUSAGES)
+     SAP 13050105: Fiesta Chicken Slice 300 Gr (SAUSAGES)
+     SAP 15010107: Fiesta French F Shoestring 2000 GR (FRENCH FRIES)
+     SAP 21000136: Fiesta Tumeric Rice W Popbites 320G 6PC (READY MEAL)
+     SAP 21000137: Fiesta Hainanese Chicken Rice 320G 6PC (READY MEAL)
+     SAP 21100110: Fiesta Chicken Curry W Noodle 300G 6PC (READY MEAL)
+   [OKEY]
+     SAP 13010809: Okey Chicken Sausage 500G (SAUSAGES)
+     SAP 13010811: Okey Chicken Sausage 1000G (SAUSAGES)
+     SAP 13010815: Okey Sosis Bakar Jumbo 500G New (SAUSAGES)
+     SAP 13010816: Okey Sosis Bakar Mini 500G New (SAUSAGES)
+     SAP 13030805: Okey Chicken Ball 1000G (SAUSAGES)
+     SAP 13050201: Okey Beef And Chick Burger 250 G (SAUSAGES)
+     SAP 13050202: Okey Burger Mini 280G (SAUSAGES)
+
+7. COVERAGE ANALYSIS:
+   Master products: 196
+   Products dengan alias: 171/196 (87.2%)
+   Products tanpa alias: 25
+   Total alias: 1211 (user: 935, seed: 276)
+   Rata-rata alias per produk: 7.1
+
+8. BRAND DISTRIBUTION:
+   FIESTA: 114 produk, 770 alias, 10 tanpa alias
+   CHAMP: 34 produk, 321 alias, 1 tanpa alias
+   ASIMO: 15 produk, 23 alias, 4 tanpa alias
+   OKEY: 13 produk, 12 alias, 7 tanpa alias
+   GOLDEN FIESTA: 9 produk, 46 alias, 0 tanpa alias
+   AKUMO: 8 produk, 39 alias, 0 tanpa alias
+   AMOGI: 3 produk, 0 alias, 3 tanpa alias
+
+9. CATEGORY DISTRIBUTION:
+   FURTHER: 83 produk, 664 alias
+   SAUSAGES: 48 produk, 160 alias
+   READY MEAL: 28 produk, 76 alias
+   READY TO GO: 13 produk, 193 alias
+   FRENCH FRIES: 9 produk, 63 alias
+   READY TO SERVE: 8 produk, 24 alias
+   DIMSUM: 6 produk, 30 alias
+   NOODLE: 1 produk, 1 alias
+
+
+================================================================================
+PART B: STORE / ACCOUNT MAPPING AUDIT
+================================================================================
+
+10. STORE ALIAS INTEGRITY:
+    Total store alias: 4408 (seed: 4350, user: 58)
+    Master accounts: 176
+    Orphan store alias: 0
+    [OK] Semua store alias mengarah ke account yang valid
+
+11. ACCOUNT COVERAGE:
+    Accounts dengan store alias: 176/176
+    Accounts tanpa store alias: 0
+
+12. STORE ALIAS DUPLIKAT:
+    [OK] Tidak ada duplikat store alias
+
+13. GROUP CHANNEL DISTRIBUTION:
+    MTI Others: 53 accounts, 190 store aliases
+    MTI Supermarket: 50 accounts, 248 store aliases
+    MTI Lokal Mini: 23 accounts, 91 store aliases
+    MTI Fresh: 15 accounts, 43 store aliases
+    MTI Premium: 10 accounts, 72 store aliases
+    MTKA Supermarket: 9 accounts, 214 store aliases
+    MTKA Minimarket: 7 accounts, 3442 store aliases
+    MTKA Hypermart: 3 accounts, 42 store aliases
+    MTKA Wholesale: 2 accounts, 54 store aliases
+    OTHERS: 2 accounts, 7 store aliases
+    MTKA Others: 1 accounts, 2 store aliases
+    MTI Hypermarket: 1 accounts, 3 store aliases
+
+
+================================================================================
+PART C: BRANCH MAPPING AUDIT
+================================================================================
+
+14. BRANCH MAPPING:
+    Master branches: 10
+    Branch aliases: 17
+    Branch 101: Jabodebek - 1 alias
+    Branch 102: Banten - 1 alias
+    Branch 103: Bandung - 1 alias
+    Branch 104: Salatiga - 1 alias
+    Branch 105: Surabaya - 3 alias
+    Branch 106: Denpasar - 3 alias
+    Branch 107: Makassar - 2 alias
+    Branch 108: Banjar Baru - 2 alias
+    Branch 109: Palembang - 1 alias
+    Branch 110: Medan - 2 alias
+
+
+================================================================================
+RINGKASAN AUDIT
+================================================================================
+
+  PRODUCT MAPPING:
+    Master products:          196
+    Total alias:              1211 (user: 935, seed: 276)
+    Coverage:                 171/196 (87.2%)
+    Orphan alias:             0 [OK]
+    Duplikat alias:           0 [OK]
+    Cross-mapping issues:     2 [PERLU REVIEW]
+
+  STORE/ACCOUNT MAPPING:
+    Master accounts:          176
+    Total store alias:        4408
+    Orphan store alias:       0 [OK]
+    Duplikat store alias:     0 [OK]
+    Account coverage:         176/176 (100%)
+
+  BRANCH MAPPING:
+    Master branches:          10
+    Branch alias:             17
+
+  OVERALL QUALITY SCORE: 77.5% (BAIK)
+  Ditemukan 2 masalah cross-mapping yang perlu diperbaiki.
+  25 produk master belum memiliki alias (produk baru/jarang digunakan).

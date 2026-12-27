@@ -1,0 +1,72 @@
+{
+  "name": "Plan Forecast",
+  "updated_at": "2026-08-20T15:34:44.066026",
+  "config": {
+    "sel_sheets": [
+      "PLAN BR - EAST",
+      "PLAN BR - WEST"
+    ],
+    "n_src": 2,
+    "sheets": {
+      "PLAN BR - EAST": {
+        "header_row": 2,
+        "data_start_row": 4,
+        "cab_lbl": "C · CABANG",
+        "acc_lbl": "E · Account/DISTRIBUTOR"
+      },
+      "PLAN BR - WEST": {
+        "header_row": 4,
+        "data_start_row": 6,
+        "cab_lbl": "B · CABANG",
+        "acc_lbl": "D · Account/DISTRIBUTOR"
+      }
+    },
+    "sources": {
+      "0": {
+        "name": "Sumber 1",
+        "data_start_row": 8,
+        "use_fuzzy": true,
+        "sheet": "CUSTOMER",
+        "mode": "direct",
+        "b_lbl": "2 · Branch",
+        "a_lbl": "3 · Cust. Grup",
+        "use_filter": false,
+        "f_lbl": "0",
+        "ch_val": "",
+        "year_row": 12,
+        "month_row": 13,
+        "values": [
+          {
+            "name": "po",
+            "col_idx": 8,
+            "col_lbl": "8 · Total PO \n(KG)  "
+          },
+          {
+            "name": "aug 26",
+            "col_idx": 5,
+            "col_lbl": "5 · Sales \nAUG-26 \n(KG)   "
+          }
+        ]
+      }
+    },
+    "fill_mappings": {
+      "PLAN BR - EAST": [
+        {
+          "kolom_target": "L · Actual PO tgl 1 - 19 ( in kg)",
+          "isi_dari": "Sumber 1 · po"
+        }
+      ],
+      "PLAN BR - WEST": [
+        {
+          "kolom_target": "L · Actual PO tgl 1 - 19 ( in kg)",
+          "isi_dari": "Sumber 1 · po"
+        }
+      ]
+    },
+    "na_marker": "N/A",
+    "empty_marker": "-",
+    "skip_aggregate": true,
+    "skip_nonempty": false,
+    "calc_others": true
+  }
+}
